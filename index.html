@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Forge — grow your world</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <button id="panel-toggle" title="Toggle panel">⚙</button>
+
+  <aside id="panel">
+    <header>
+      <p class="kicker">PLANET FORGE</p>
+      <div id="name-row">
+        <h1 id="planet-name">Planet</h1>
+        <span id="level-badge">LVL 0</span>
+      </div>
+      <div id="stage-row">
+        <span id="stage-icon">🪨</span>
+        <span id="stage-name">Barren Rock</span>
+      </div>
+      <div id="xp-bar"><div id="xp-fill"></div></div>
+      <nav id="tabs">
+        <button id="tab-forge" class="tab active">🎮 Forge</button>
+        <button id="tab-custom" class="tab">🎨 Customize</button>
+      </nav>
+    </header>
+
+    <section id="stats">
+      <div id="energy-row">
+        <span id="energy-num">0</span><span class="energy-unit">⚡</span>
+        <span id="energy-rate">+0.5/s</span>
+      </div>
+      <p class="hint" id="click-hint">Click your planet: +1 ⚡ · Drag to orbit · Scroll to zoom</p>
+    </section>
+
+    <section id="game-upgrades">
+      <h2>Upgrades</h2>
+      <div id="upgrades"></div>
+    </section>
+
+    <section id="creative" class="hidden">
+      <p class="hint">Visual sandbox — paint your world freely. Switching back to Forge restores the look earned by your upgrades.</p>
+      <h2>Presets</h2>
+      <div id="presets" class="chips"></div>
+      <div class="btn-row">
+        <button id="btn-random" class="btn">🎲 Random</button>
+        <button id="btn-seed" class="btn">↻ New seed</button>
+      </div>
+      <h2>Terrain</h2>
+      <div id="g-terrain"></div>
+      <h2>Sky &amp; Ocean</h2>
+      <div id="g-sky"></div>
+      <h2>Rings &amp; Moons</h2>
+      <div id="g-rings"></div>
+      <h2>Motion &amp; Light</h2>
+      <div id="g-motion"></div>
+    </section>
+
+    <section id="footer-actions">
+      <div class="btn-row">
+        <button id="btn-snapshot" class="btn" title="Save a PNG of your planet">📸</button>
+        <button id="btn-mute" class="btn" title="Toggle sound">🔊</button>
+        <button id="btn-reset" class="btn danger" title="Start a new planet">🗑 New planet</button>
+      </div>
+    </section>
+  </aside>
+
+  <div id="toasts"></div>
+  <div id="float-layer"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
